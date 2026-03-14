@@ -1,0 +1,16 @@
+{
+  "name": "odooxindus-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start:inventory-backend": "npm --prefix projects/inventory-dashboard/backend run start",
+    "dev:inventory-frontend": "npm --prefix projects/inventory-dashboard/frontend run dev",
+    "start:inventory": "concurrently \"npm run start:inventory-backend\" \"npm run dev:inventory-frontend\"",
+    "dev:odoo-indus": "npm --prefix projects/odoo-indus run dev",
+    "dev:odoo-indus-main": "npm --prefix projects/odoo-indus-main run dev",
+    "install:all": "npm --prefix projects/inventory-dashboard/backend install && npm --prefix projects/inventory-dashboard/frontend install && npm --prefix projects/odoo-indus install && npm --prefix projects/odoo-indus-main install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.0"
+  }
+}
