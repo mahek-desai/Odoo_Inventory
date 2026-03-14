@@ -10,7 +10,7 @@ export default function Dashboard(){
   const [stats, setStats] = useState(null)
 
   useEffect(() => {
-    axios.get('http://localhost:4000/api/dashboard/stats').then(r => setStats(r.data)).catch(console.error)
+    axios.get('/api/dashboard/stats').then(r => setStats(r.data)).catch(console.error)
   }, [])
 
   if (!stats) return <div className="p-6 text-gray-300">Loading dashboard...</div>

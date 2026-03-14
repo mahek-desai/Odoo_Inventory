@@ -1,28 +1,14 @@
 # Indus Inventory Management System
 
-Indus is a frontend inventory management system interface built with React, TypeScript, Vite, Tailwind CSS, and Framer Motion. The current build focuses on authentication screens that provide a polished entry point for warehouse, stock, and admin users.
+Indus is the final integrated inventory management project for this workspace. It combines the authentication flow and inventory dashboard into a single app under one package and one local development command.
 
-## Pages
+## Included modules
 
-### Login Page
+- Auth flows: login, signup, forgot password, OTP reset
+- Inventory dashboard: KPIs, stock overview, operations, products, activity feed
+- Local inventory API: Express + SQLite demo data served from the same project
 
-- Email and password validation
-- Show/hide password support
-- Loading state on sign in
-- Quick navigation to the signup page
-
-### Signup Page
-
-- Full name, email, password, and confirm password inputs
-- Password strength indicator
-- Password requirement checklist
-- Terms agreement flow and redirect back to login after registration
-
-## Website Overview
-
-This website is designed as the starting point for an inventory management system. It is intended to help users securely access modules for product tracking, stock monitoring, order handling, and general inventory operations.
-
-## Tech Stack
+## Tech stack
 
 - React
 - TypeScript
@@ -30,13 +16,20 @@ This website is designed as the starting point for an inventory management syste
 - Tailwind CSS
 - Framer Motion
 - React Router
+- Express
+- SQLite
 
-## Run Locally
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
+
+The `dev` script starts:
+
+- the Vite frontend
+- the inventory API on `http://localhost:4000`
 
 ## Build
 
@@ -44,27 +37,12 @@ npm run dev
 npm run build
 ```
 
-## OTP Email Setup (Forgot Password)
+## OTP Email Setup
 
-The forgot-password flow now supports real OTP email delivery using EmailJS.
-
-1. Create an EmailJS account and set up:
-- One email service
-- One email template
-
-2. In your EmailJS template, use these variables:
-- `{{to_email}}`
-- `{{otp_code}}`
-- `{{app_name}}`
-
-3. Create a `.env` file from `.env.example` and fill:
+The forgot-password flow supports EmailJS delivery and falls back to demo OTP mode when the required environment variables are not configured.
 
 ```bash
 VITE_EMAILJS_SERVICE_ID=your_service_id
 VITE_EMAILJS_TEMPLATE_ID=your_template_id
 VITE_EMAILJS_PUBLIC_KEY=your_public_key
 ```
-
-4. Restart the dev server.
-
-If these values are missing, the app automatically falls back to demo OTP mode for local testing.

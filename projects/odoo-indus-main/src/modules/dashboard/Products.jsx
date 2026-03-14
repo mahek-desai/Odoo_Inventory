@@ -3,7 +3,7 @@ import axios from 'axios'
 
 export default function Products(){
   const [items, setItems] = useState([])
-  useEffect(()=>{ axios.get('http://localhost:4000/api/products').then(r=>setItems(r.data)).catch(console.error) },[])
+  useEffect(()=>{ axios.get('/api/products').then(r=>setItems(r.data)).catch(console.error) },[])
   return (
     <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-6">
       <h2 className="text-xl font-semibold mb-4 text-white">Products</h2>

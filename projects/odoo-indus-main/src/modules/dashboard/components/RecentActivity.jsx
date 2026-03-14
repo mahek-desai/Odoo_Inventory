@@ -19,9 +19,9 @@ export default function RecentActivity(){
 
   useEffect(()=>{
     Promise.all([
-      axios.get('http://localhost:4000/api/receipts').then(r=>r.data).catch(()=>[]),
-      axios.get('http://localhost:4000/api/deliveries').then(r=>r.data).catch(()=>[]),
-      axios.get('http://localhost:4000/api/adjustments').then(r=>r.data).catch(()=>[])
+      axios.get('/api/receipts').then(r=>r.data).catch(()=>[]),
+      axios.get('/api/deliveries').then(r=>r.data).catch(()=>[]),
+      axios.get('/api/adjustments').then(r=>r.data).catch(()=>[])
     ]).then(([receipts, deliveries, adjustments])=>{
       const ev = []
       if (receipts.length===0 && deliveries.length===0 && adjustments.length===0) {

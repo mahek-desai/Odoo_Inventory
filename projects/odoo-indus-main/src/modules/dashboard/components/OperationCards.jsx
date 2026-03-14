@@ -23,13 +23,13 @@ export default function OperationCards(){
   const [deliveryStats, setDeliveryStats] = useState({late:0,waiting:0,total:0})
 
   useEffect(()=>{
-    axios.get('http://localhost:4000/api/receipts').then(r=>{
+    axios.get('/api/receipts').then(r=>{
       const rows = r.data
       const late = rows.filter(x=>x.status==='late').length
       const waiting = rows.filter(x=>x.status==='waiting').length
       setReceiptStats({late,waiting,total:rows.length})
     })
-    axios.get('http://localhost:4000/api/deliveries').then(r=>{
+    axios.get('/api/deliveries').then(r=>{
       const rows = r.data
       const late = rows.filter(x=>x.status==='late').length
       const waiting = rows.filter(x=>x.status==='waiting').length

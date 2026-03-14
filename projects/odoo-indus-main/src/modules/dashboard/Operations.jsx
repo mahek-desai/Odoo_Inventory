@@ -5,8 +5,8 @@ export default function Operations(){
   const [receipts, setReceipts] = useState([])
   const [deliveries, setDeliveries] = useState([])
   useEffect(()=>{
-    axios.get('http://localhost:4000/api/receipts').then(r=>setReceipts(r.data)).catch(console.error)
-    axios.get('http://localhost:4000/api/deliveries').then(r=>setDeliveries(r.data)).catch(console.error)
+    axios.get('/api/receipts').then(r=>setReceipts(r.data)).catch(console.error)
+    axios.get('/api/deliveries').then(r=>setDeliveries(r.data)).catch(console.error)
   },[])
 
   return (
